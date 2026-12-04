@@ -1,0 +1,987 @@
+# OPENGL LAB PRACTICAL CODES
+# C++ Programming
+
+##################################################
+### PRACTICAL 1: 2D ROTATION OF LINE, TRIANGLE AND RECTANGLE
+##################################################
+
+```cpp
+#include <GL/glut.h>
+
+float angle = 0;
+
+void display()
+{
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    glPushMatrix();
+    glRotatef(angle, 0, 0, 1);
+
+    glColor3f(1, 0, 0);
+    glBegin(GL_LINES);
+        glVertex2f(-0.5, 0);
+        glVertex2f(0.5, 0);
+    glEnd();
+
+    glColor3f(0, 1, 0);
+    glBegin(GL_TRIANGLES);
+        glVertex2f(0, 0.5);
+        glVertex2f(-0.5, -0.3);
+        glVertex2f(0.5, -0.3);
+    glEnd();
+
+    glColor3f(0, 0, 1);
+    glBegin(GL_LINE_LOOP);
+        glVertex2f(-0.3, 0.3);
+        glVertex2f(0.3, 0.3);
+        glVertex2f(0.3, -0.3);
+        glVertex2f(-0.3, -0.3);
+    glEnd();
+
+    glPopMatrix();
+    glFlush();
+}
+
+void keyboard(unsigned char key, int x, int y)
+{
+    if (key == 'a' || key == 'A')
+        angle += 5;
+
+    if (key == 'd' || key == 'D')
+        angle -= 5;
+
+    if (key == 'r' || key == 'R')
+        angle = 0;
+
+    glutPostRedisplay();
+}
+
+int main(int argc, char** argv)
+{
+    glutInit(&argc, argv);
+    glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
+    glutInitWindowSize(600, 600);
+    glutCreateWindow("2D Rotation");
+
+    glClearColor(1, 1, 1, 1);
+    gluOrtho2D(-1, 1, -1, 1);
+
+    glutDisplayFunc(display);
+    glutKeyboardFunc(keyboard);
+
+    glutMainLoop();
+    return 0;
+}
+```
+
+##################################################
+### PRACTICAL 2: 2D SCALING OF CIRCLE, TRIANGLE AND RECTANGLE
+##################################################
+
+```cpp
+#include <GL/glut.h>
+#include <cmath>
+
+float scale = 1.0;
+
+void display()
+{
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    glPushMatrix();
+    glScalef(scale, scale, 1);
+
+    glColor3f(1, 0, 0);
+    glBegin(GL_LINE_LOOP);
+    for (int i = 0; i < 360; i++)
+    {
+        float theta = i * 3.1416 / 180;
+        glVertex2f(0.5 * cos(theta), 0.5 * sin(theta));
+    }
+    glEnd();
+
+    glColor3f(0, 1, 0);
+    glBegin(GL_LINE_LOOP);
+        glVertex2f(-0.5, 0.3);
+        glVertex2f(0.5, 0.3);
+        glVertex2f(0, -0.5);
+    glEnd();
+
+    glColor3f(0, 0, 1);
+    glBegin(GL_LINE_LOOP);
+        glVertex2f(-0.3, 0.3);
+        glVertex2f(0.3, 0.3);
+        glVertex2f(0.3, -0.3);
+        glVertex2f(-0.3, -0.3);
+    glEnd();
+
+    glPopMatrix();
+    glFlush();
+}
+
+void keyboard(unsigned char key, int x, int y)
+{
+    if (key == '+')
+        scale += 0.1;
+
+    if (key == '-')
+        scale -= 0.1;
+
+    if (scale < 0.1)
+        scale = 0.1;
+
+    if (key == 'r' || key == 'R')
+        scale = 1.0;
+
+    glutPostRedisplay();
+}
+
+int main(int argc, char** argv)
+{
+    glutInit(&argc, argv);
+    glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
+    glutInitWindowSize(600, 600);
+    glutCreateWindow("2D Scaling");
+
+    glClearColor(1, 1, 1, 1);
+    gluOrtho2D(-1, 1, -1, 1);
+
+    glutDisplayFunc(display);
+    glutKeyboardFunc(keyboard);
+
+    glutMainLoop();
+    return 0;
+}
+```
+
+##################################################
+### PRACTICAL 3: 3D CUBE ROTATION
+##################################################
+
+```cpp
+#include <GL/glut.h>
+
+float angleX = 0;
+float angleY = 0;
+
+void display()
+{
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+    glMatrixMode(GL_MODELVIEW);
+    glLoadIdentity();
+
+    glTranslatef(0, 0, -6);
+
+    glRotatef(angleX, 1, 0, 0);
+    glRotatef(angleY, 0, 1, 0);
+
+    glColor3f(0, 1, 0);
+    glutWireCube(2);
+
+    glutSwapBuffers();
+}
+
+void keyboard(unsigned char key, int x, int y)
+{
+    if (key == 'a' || key == 'A')
+        angleY -= 5;
+
+    if (key == 'd' || key == 'D')
+        angleY += 5;
+
+    if (key == 'w' || key == 'W')
+        angleX -= 5;
+
+    if (key == 's' || key == 'S')
+        angleX += 5;
+
+    glutPostRedisplay();
+}
+
+void init()
+{
+    glEnable(GL_DEPTH_TEST);
+
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    gluPerspective(45, 1, 1, 100);
+
+    glMatrixMode(GL_MODELVIEW);
+}
+
+int main(int argc, char** argv)
+{
+    glutInit(&argc, argv);
+    glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGB | GLUT_DEPTH);
+    glutInitWindowSize(600, 600);
+    glutCreateWindow("3D Cube Rotation");
+
+    init();
+
+    glutDisplayFunc(display);
+    glutKeyboardFunc(keyboard);
+
+    glutMainLoop();
+    return 0;
+}
+```
+
+##################################################
+### PRACTICAL 4: PROJECTION OF 3D CUBE
+##################################################
+
+```cpp
+#include <GL/glut.h>
+
+float angle = 0;
+float zoom = 6;
+
+void display()
+{
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+    glMatrixMode(GL_MODELVIEW);
+    glLoadIdentity();
+
+    glTranslatef(0, 0, -zoom);
+    glRotatef(angle, 1, 1, 0);
+
+    glColor3f(0, 0, 1);
+    glutWireCube(2);
+
+    glutSwapBuffers();
+}
+
+void keyboard(unsigned char key, int x, int y)
+{
+    if (key == 'a' || key == 'A')
+        angle -= 5;
+
+    if (key == 'd' || key == 'D')
+        angle += 5;
+
+    if (key == '+')
+        zoom -= 0.5;
+
+    if (key == '-')
+        zoom += 0.5;
+
+    if (key == 'r' || key == 'R')
+    {
+        angle = 0;
+        zoom = 6;
+    }
+
+    glutPostRedisplay();
+}
+
+void init()
+{
+    glEnable(GL_DEPTH_TEST);
+
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    gluPerspective(45, 1, 1, 100);
+
+    glMatrixMode(GL_MODELVIEW);
+}
+
+int main(int argc, char** argv)
+{
+    glutInit(&argc, argv);
+    glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGB | GLUT_DEPTH);
+    glutInitWindowSize(600, 600);
+    glutCreateWindow("3D Cube Projection");
+
+    init();
+
+    glutDisplayFunc(display);
+    glutKeyboardFunc(keyboard);
+
+    glutMainLoop();
+    return 0;
+}
+```
+
+##################################################
+### PRACTICAL 5(a): COHEN-SUTHERLAND LINE CLIPPING
+##################################################
+
+```cpp
+#include <GL/glut.h>
+
+float xmin = -0.5, xmax = 0.5;
+float ymin = -0.5, ymax = 0.5;
+
+float x1 = -0.8, y1 = 0.7;
+float x2 = 0.8, y2 = -0.7;
+
+const int LEFT = 1;
+const int RIGHT = 2;
+const int BOTTOM = 4;
+const int TOP = 8;
+
+int computeCode(float x, float y)
+{
+    int code = 0;
+
+    if (x < xmin) code |= LEFT;
+    else if (x > xmax) code |= RIGHT;
+
+    if (y < ymin) code |= BOTTOM;
+    else if (y > ymax) code |= TOP;
+
+    return code;
+}
+
+void clipLine()
+{
+    int code1 = computeCode(x1, y1);
+    int code2 = computeCode(x2, y2);
+
+    bool accept = false;
+
+    while (true)
+    {
+        if ((code1 | code2) == 0)
+        {
+            accept = true;
+            break;
+        }
+        else if (code1 & code2)
+        {
+            break;
+        }
+        else
+        {
+            int codeOut = code1 ? code1 : code2;
+            float x, y;
+
+            if (codeOut & TOP)
+            {
+                x = x1 + (x2 - x1) * (ymax - y1) / (y2 - y1);
+                y = ymax;
+            }
+            else if (codeOut & BOTTOM)
+            {
+                x = x1 + (x2 - x1) * (ymin - y1) / (y2 - y1);
+                y = ymin;
+            }
+            else if (codeOut & RIGHT)
+            {
+                y = y1 + (y2 - y1) * (xmax - x1) / (x2 - x1);
+                x = xmax;
+            }
+            else
+            {
+                y = y1 + (y2 - y1) * (xmin - x1) / (x2 - x1);
+                x = xmin;
+            }
+
+            if (codeOut == code1)
+            {
+                x1 = x;
+                y1 = y;
+                code1 = computeCode(x1, y1);
+            }
+            else
+            {
+                x2 = x;
+                y2 = y;
+                code2 = computeCode(x2, y2);
+            }
+        }
+    }
+
+    if (accept)
+    {
+        glColor3f(0, 1, 0);
+        glBegin(GL_LINES);
+            glVertex2f(x1, y1);
+            glVertex2f(x2, y2);
+        glEnd();
+    }
+}
+
+void display()
+{
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    glColor3f(0, 0, 1);
+    glBegin(GL_LINE_LOOP);
+        glVertex2f(xmin, ymin);
+        glVertex2f(xmax, ymin);
+        glVertex2f(xmax, ymax);
+        glVertex2f(xmin, ymax);
+    glEnd();
+
+    glColor3f(1, 0, 0);
+    glBegin(GL_LINES);
+        glVertex2f(x1, y1);
+        glVertex2f(x2, y2);
+    glEnd();
+
+    clipLine();
+
+    glFlush();
+}
+
+void keyboard(unsigned char key, int x, int y)
+{
+    if (key == 'a') { x1 -= 0.1; x2 -= 0.1; }
+    if (key == 'd') { x1 += 0.1; x2 += 0.1; }
+    if (key == 'w') { y1 += 0.1; y2 += 0.1; }
+    if (key == 's') { y1 -= 0.1; y2 -= 0.1; }
+
+    glutPostRedisplay();
+}
+
+int main(int argc, char** argv)
+{
+    glutInit(&argc, argv);
+    glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
+    glutInitWindowSize(600, 600);
+    glutCreateWindow("Cohen Sutherland Clipping");
+
+    glClearColor(1, 1, 1, 1);
+    gluOrtho2D(-1, 1, -1, 1);
+
+    glutDisplayFunc(display);
+    glutKeyboardFunc(keyboard);
+
+    glutMainLoop();
+    return 0;
+}
+```
+
+##################################################
+### PRACTICAL 5(b): LIANG-BARSKY LINE CLIPPING
+##################################################
+
+```cpp
+#include <GL/glut.h>
+
+float xmin = -0.5, xmax = 0.5;
+float ymin = -0.5, ymax = 0.5;
+
+float x1 = -0.8, y1 = 0.7;
+float x2 = 0.8, y2 = -0.7;
+
+void liangBarsky()
+{
+    float dx = x2 - x1;
+    float dy = y2 - y1;
+
+    float p[4] = {-dx, dx, -dy, dy};
+    float q[4] = {x1 - xmin, xmax - x1, y1 - ymin, ymax - y1};
+
+    float t1 = 0, t2 = 1;
+
+    for (int i = 0; i < 4; i++)
+    {
+        if (p[i] == 0)
+        {
+            if (q[i] < 0)
+                return;
+        }
+        else
+        {
+            float t = q[i] / p[i];
+
+            if (p[i] < 0)
+            {
+                if (t > t1) t1 = t;
+            }
+            else
+            {
+                if (t < t2) t2 = t;
+            }
+        }
+    }
+
+    if (t1 <= t2)
+    {
+        float cx1 = x1 + t1 * dx;
+        float cy1 = y1 + t1 * dy;
+
+        float cx2 = x1 + t2 * dx;
+        float cy2 = y1 + t2 * dy;
+
+        glColor3f(0, 1, 0);
+        glBegin(GL_LINES);
+            glVertex2f(cx1, cy1);
+            glVertex2f(cx2, cy2);
+        glEnd();
+    }
+}
+
+void display()
+{
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    glColor3f(0, 0, 1);
+    glBegin(GL_LINE_LOOP);
+        glVertex2f(xmin, ymin);
+        glVertex2f(xmax, ymin);
+        glVertex2f(xmax, ymax);
+        glVertex2f(xmin, ymax);
+    glEnd();
+
+    glColor3f(1, 0, 0);
+    glBegin(GL_LINES);
+        glVertex2f(x1, y1);
+        glVertex2f(x2, y2);
+    glEnd();
+
+    liangBarsky();
+
+    glFlush();
+}
+
+void keyboard(unsigned char key, int x, int y)
+{
+    if (key == 'a') { x1 -= 0.1; x2 -= 0.1; }
+    if (key == 'd') { x1 += 0.1; x2 += 0.1; }
+    if (key == 'w') { y1 += 0.1; y2 += 0.1; }
+    if (key == 's') { y1 -= 0.1; y2 -= 0.1; }
+
+    glutPostRedisplay();
+}
+
+int main(int argc, char** argv)
+{
+    glutInit(&argc, argv);
+    glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
+    glutInitWindowSize(600, 600);
+    glutCreateWindow("Liang Barsky Clipping");
+
+    glClearColor(1, 1, 1, 1);
+    gluOrtho2D(-1, 1, -1, 1);
+
+    glutDisplayFunc(display);
+    glutKeyboardFunc(keyboard);
+
+    glutMainLoop();
+    return 0;
+}
+```
+
+##################################################
+### PRACTICAL 5(c): SUTHERLAND-HODGMAN POLYGON CLIPPING
+##################################################
+
+```cpp
+#include <GL/glut.h>
+#include <vector>
+using namespace std;
+
+struct Point
+{
+    float x, y;
+};
+
+float xmin = -0.5, xmax = 0.5;
+float ymin = -0.5, ymax = 0.5;
+
+vector<Point> polygon = {
+    {-0.8, -0.3},
+    {0.0, 0.8},
+    {0.8, -0.3}
+};
+
+bool inside(Point p, int edge)
+{
+    if (edge == 0) return p.x >= xmin;
+    if (edge == 1) return p.x <= xmax;
+    if (edge == 2) return p.y >= ymin;
+    return p.y <= ymax;
+}
+
+Point intersection(Point a, Point b, int edge)
+{
+    Point p;
+
+    if (edge == 0 || edge == 1)
+    {
+        float x = (edge == 0) ? xmin : xmax;
+        float t = (x - a.x) / (b.x - a.x);
+
+        p.x = x;
+        p.y = a.y + t * (b.y - a.y);
+    }
+    else
+    {
+        float y = (edge == 2) ? ymin : ymax;
+        float t = (y - a.y) / (b.y - a.y);
+
+        p.y = y;
+        p.x = a.x + t * (b.x - a.x);
+    }
+
+    return p;
+}
+
+vector<Point> clipPolygon(vector<Point> input, int edge)
+{
+    vector<Point> output;
+
+    if (input.empty())
+        return output;
+
+    Point S = input.back();
+
+    for (Point E : input)
+    {
+        bool inS = inside(S, edge);
+        bool inE = inside(E, edge);
+
+        if (inS && inE)
+            output.push_back(E);
+
+        else if (inS && !inE)
+            output.push_back(intersection(S, E, edge));
+
+        else if (!inS && inE)
+        {
+            output.push_back(intersection(S, E, edge));
+            output.push_back(E);
+        }
+
+        S = E;
+    }
+
+    return output;
+}
+
+void display()
+{
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    glColor3f(0, 0, 1);
+    glBegin(GL_LINE_LOOP);
+        glVertex2f(xmin, ymin);
+        glVertex2f(xmax, ymin);
+        glVertex2f(xmax, ymax);
+        glVertex2f(xmin, ymax);
+    glEnd();
+
+    glColor3f(1, 0, 0);
+    glBegin(GL_LINE_LOOP);
+    for (Point p : polygon)
+        glVertex2f(p.x, p.y);
+    glEnd();
+
+    vector<Point> clipped = polygon;
+
+    for (int i = 0; i < 4; i++)
+        clipped = clipPolygon(clipped, i);
+
+    glColor3f(0, 1, 0);
+    glBegin(GL_POLYGON);
+    for (Point p : clipped)
+        glVertex2f(p.x, p.y);
+    glEnd();
+
+    glFlush();
+}
+
+void keyboard(unsigned char key, int x, int y)
+{
+    if (key == 'a')
+        for (auto &p : polygon) p.x -= 0.1;
+
+    if (key == 'd')
+        for (auto &p : polygon) p.x += 0.1;
+
+    if (key == 'w')
+        for (auto &p : polygon) p.y += 0.1;
+
+    if (key == 's')
+        for (auto &p : polygon) p.y -= 0.1;
+
+    glutPostRedisplay();
+}
+
+int main(int argc, char** argv)
+{
+    glutInit(&argc, argv);
+    glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
+    glutInitWindowSize(600, 600);
+    glutCreateWindow("Sutherland Hodgman Clipping");
+
+    glClearColor(1, 1, 1, 1);
+    gluOrtho2D(-1, 1, -1, 1);
+
+    glutDisplayFunc(display);
+    glutKeyboardFunc(keyboard);
+
+    glutMainLoop();
+    return 0;
+}
+```
+
+##################################################
+### PRACTICAL 6: DRAWING OBJECTS AND ANIMATING
+##################################################
+
+```cpp
+#include <GL/glut.h>
+#include <cmath>
+
+float x = -0.8;
+float speed = 0.02;
+bool pause = false;
+
+void display()
+{
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    glColor3f(1, 0, 0);
+    glBegin(GL_POLYGON);
+
+    for (int i = 0; i < 360; i++)
+    {
+        float theta = i * 3.1416 / 180;
+
+        glVertex2f(
+            x + 0.1 * cos(theta),
+            0.1 * sin(theta)
+        );
+    }
+
+    glEnd();
+    glutSwapBuffers();
+}
+
+void update(int value)
+{
+    if (!pause)
+    {
+        x += speed;
+
+        if (x > 0.9 || x < -0.9)
+            speed = -speed;
+    }
+
+    glutPostRedisplay();
+    glutTimerFunc(16, update, 0);
+}
+
+void keyboard(unsigned char key, int a, int b)
+{
+    if (key == ' ')
+        pause = !pause;
+
+    if (key == 'r' || key == 'R')
+    {
+        x = -0.8;
+        speed = 0.02;
+        pause = false;
+    }
+
+    if (key == 'a' || key == 'A')
+        speed -= 0.005;
+
+    if (key == 'd' || key == 'D')
+        speed += 0.005;
+}
+
+int main(int argc, char** argv)
+{
+    glutInit(&argc, argv);
+    glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGB);
+    glutInitWindowSize(600, 600);
+    glutCreateWindow("Object Animation");
+
+    glClearColor(1, 1, 1, 1);
+    gluOrtho2D(-1, 1, -1, 1);
+
+    glutDisplayFunc(display);
+    glutKeyboardFunc(keyboard);
+    glutTimerFunc(0, update, 0);
+
+    glutMainLoop();
+    return 0;
+}
+```
+
+##################################################
+### PRACTICAL 7: 3D OBJECT SCALING
+##################################################
+
+```cpp
+#include <GL/glut.h>
+
+float scale = 1.0;
+float angle = 0;
+
+void display()
+{
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+    glMatrixMode(GL_MODELVIEW);
+    glLoadIdentity();
+
+    glTranslatef(0, 0, -6);
+
+    glRotatef(angle, 1, 1, 0);
+    glScalef(scale, scale, scale);
+
+    glColor3f(0, 1, 0);
+    glutWireCube(2);
+
+    glutSwapBuffers();
+}
+
+void keyboard(unsigned char key, int x, int y)
+{
+    if (key == '+')
+        scale += 0.1;
+
+    if (key == '-')
+        scale -= 0.1;
+
+    if (scale < 0.1)
+        scale = 0.1;
+
+    if (key == 'a' || key == 'A')
+        angle -= 5;
+
+    if (key == 'd' || key == 'D')
+        angle += 5;
+
+    if (key == 'r' || key == 'R')
+    {
+        scale = 1.0;
+        angle = 0;
+    }
+
+    glutPostRedisplay();
+}
+
+void init()
+{
+    glEnable(GL_DEPTH_TEST);
+
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    gluPerspective(45, 1, 1, 100);
+
+    glMatrixMode(GL_MODELVIEW);
+}
+
+int main(int argc, char** argv)
+{
+    glutInit(&argc, argv);
+    glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGB | GLUT_DEPTH);
+    glutInitWindowSize(600, 600);
+    glutCreateWindow("3D Object Scaling");
+
+    init();
+
+    glutDisplayFunc(display);
+    glutKeyboardFunc(keyboard);
+
+    glutMainLoop();
+    return 0;
+}
+```
+
+##################################################
+### PRACTICAL 8: 3D OBJECT MAGNIFICATION ABOUT A POINT
+##################################################
+
+```cpp
+#include <GL/glut.h>
+
+float scale = 1.0;
+float angle = 0;
+
+void display()
+{
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+    glMatrixMode(GL_MODELVIEW);
+    glLoadIdentity();
+
+    glTranslatef(0, 0, -6);
+
+    glRotatef(angle, 1, 1, 0);
+
+    glTranslatef(1, 1, 1);
+    glScalef(scale, scale, scale);
+    glTranslatef(-1, -1, -1);
+
+    glColor3f(1, 0, 0);
+    glutWireCube(2);
+
+    glutSwapBuffers();
+}
+
+void keyboard(unsigned char key, int x, int y)
+{
+    if (key == '+')
+        scale += 0.1;
+
+    if (key == '-')
+        scale -= 0.1;
+
+    if (scale < 0.1)
+        scale = 0.1;
+
+    if (key == 'a' || key == 'A')
+        angle -= 5;
+
+    if (key == 'd' || key == 'D')
+        angle += 5;
+
+    if (key == 'r' || key == 'R')
+    {
+        scale = 1.0;
+        angle = 0;
+    }
+
+    glutPostRedisplay();
+}
+
+void init()
+{
+    glEnable(GL_DEPTH_TEST);
+
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    gluPerspective(45, 1, 1, 100);
+
+    glMatrixMode(GL_MODELVIEW);
+}
+
+int main(int argc, char** argv)
+{
+    glutInit(&argc, argv);
+    glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGB | GLUT_DEPTH);
+    glutInitWindowSize(600, 600);
+    glutCreateWindow("3D Magnification About a Point");
+
+    init();
+
+    glutDisplayFunc(display);
+    glutKeyboardFunc(keyboard);
+
+    glutMainLoop();
+    return 0;
+}
+
+
+##################################################
+### END OF ALL 8 PRACTICAL CODES
+##################################################
+
+# KEYBOARD CONTROLS
+
+A / D = Rotate or Move Left / Right
+W / S = Move Up / Down or Rotate
++ = Increase Scale / Zoom In
+- = Decrease Scale / Zoom Out
+R = Reset
+SPACE = Pause / Resume Animation
